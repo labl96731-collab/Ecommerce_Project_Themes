@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | E-Commerce Product and Inventory Management System</title>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="index.html">ShopStock</a>
+    <nav aria-label="Main">
+      <a href="index.html">Sign Up</a>
+      <a href="login.html">Login</a>
+      <a href="dashboard.html" aria-current="page">Admin</a>
+    </nav>
+  </header>
+
+  <!-- Passphrase gate -->
+  <main id="gate" class="gate">
+    <form id="gateForm" class="card" novalidate>
+      <h1 id="gateTitle">Admin Access</h1>
+      <p id="gateHelp" class="subtitle"></p>
+      <div class="field">
+        <label for="passphrase">Admin Passphrase</label>
+        <input type="password" id="passphrase" autocomplete="off">
+      </div>
+      <div class="field" id="confirmField" hidden>
+        <label for="confirmPassphrase">Confirm Passphrase</label>
+        <input type="password" id="confirmPassphrase" autocomplete="off">
+      </div>
+      <button type="submit" class="btn">Continue</button>
+      <p id="gateMessage" class="form-message failure" role="status"></p>
+    </form>
+  </main>
+
+  <!-- Dashboard: filled in by dashboard.js after unlocking -->
+  <main id="dashboard" class="dashboard" hidden>
+    <div class="toolbar">
+      <h1>Admin Dashboard</h1>
+      <div>
+        <button type="button" id="exportButton" class="btn">Export JSON</button>
+        <button type="button" id="lockButton" class="btn">Lock</button>
+      </div>
+    </div>
+    <p class="subtitle">Shows only the records stored in this browser.</p>
+
+    <section class="stats" aria-label="Totals">
+      <div class="card"><strong id="totalCustomers">0</strong>Registered customers</div>
+      <div class="card"><strong id="totalLogins">0</strong>Successful logins</div>
+      <div class="card"><strong id="totalFeedback">0</strong>Feedback submissions</div>
+      <div class="card"><strong id="avgDesign">-</strong>Average design rating</div>
+      <div class="card"><strong id="avgPerformance">-</strong>Average performance rating</div>
+    </section>
+
+    <section class="card filters" aria-label="Search and filters">
+      <label>Search <input type="search" id="search" placeholder="Name, email, ID, suggestion"></label>
+      <label>From date <input type="date" id="fromDate"></label>
+      <label>To date <input type="date" id="toDate"></label>
+      <label>Shopping experience
+        <select id="experience"><option value="">All</option><option>Excellent</option><option>Good</option><option>Average</option><option>Poor</option></select>
+      </label>
+      <label>Design rating
+        <select id="rating"><option value="">All</option><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select>
+      </label>
+      <button type="button" id="clearButton" class="btn">Clear Filters</button>
+    </section>
+    <p id="dashMessage" class="form-message failure" role="status"></p>
+
+    <section class="card"><h2>Customers</h2><div class="table-wrap"><table id="customerTable"></table></div></section>
+    <section class="card"><h2>Login History</h2><div class="table-wrap"><table id="loginTable"></table></div></section>
+    <section class="card"><h2>Feedback, Ratings and Suggestions</h2>
+      <p class="subtitle">Experience and rating filters apply to this table.</p>
+      <div class="table-wrap"><table id="feedbackTable"></table></div></section>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

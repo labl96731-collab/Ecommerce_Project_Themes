@@ -1,0 +1,5 @@
+/* Login page extras (shared styles are in style.css) */
+.form-panel .card { position: sticky; top: 20px; }
+.login-options { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.link-button { background: none; border: 0; font: inherit; color: var(--blue); text-decoration: underline; cursor: pointer; }
+@media (max-width: 900px) { .form-panel .card { position: static; } }

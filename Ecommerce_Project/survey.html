@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback Survey | E-Commerce Product and Inventory Management System</title>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/survey.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="survey.html">ShopStock</a>
+    <button type="button" id="logoutButton" class="btn logout">Logout</button>
+  </header>
+
+  <main class="survey">
+    <div class="card">
+      <h1>Feedback Survey</h1>
+      <p id="welcome" class="subtitle"></p>
+
+      <form id="surveyForm" novalidate>
+        <fieldset class="question" data-name="shoppingExperience">
+          <legend>1. How was your shopping experience?</legend>
+            <label class="choice"><input type="radio" name="shoppingExperience" value="Excellent"> <span>Excellent</span></label>
+            <label class="choice"><input type="radio" name="shoppingExperience" value="Good"> <span>Good</span></label>
+            <label class="choice"><input type="radio" name="shoppingExperience" value="Average"> <span>Average</span></label>
+            <label class="choice"><input type="radio" name="shoppingExperience" value="Poor"> <span>Poor</span></label>
+          <small class="error" id="shoppingExperienceError"></small>
+        </fieldset>
+        <fieldset class="question" data-name="websiteRating">
+          <legend>2. How would you rate the website design?</legend>
+          <div class="stars">
+              <input type="radio" id="websiteRating5" name="websiteRating" value="5">
+              <label for="websiteRating5" title="5 out of 5"><span class="sr-only">5 out of 5</span>&#9733;</label>
+              <input type="radio" id="websiteRating4" name="websiteRating" value="4">
+              <label for="websiteRating4" title="4 out of 5"><span class="sr-only">4 out of 5</span>&#9733;</label>
+              <input type="radio" id="websiteRating3" name="websiteRating" value="3">
+              <label for="websiteRating3" title="3 out of 5"><span class="sr-only">3 out of 5</span>&#9733;</label>
+              <input type="radio" id="websiteRating2" name="websiteRating" value="2">
+              <label for="websiteRating2" title="2 out of 5"><span class="sr-only">2 out of 5</span>&#9733;</label>
+              <input type="radio" id="websiteRating1" name="websiteRating" value="1">
+              <label for="websiteRating1" title="1 out of 5"><span class="sr-only">1 out of 5</span>&#9733;</label>
+          </div>
+          <small class="error" id="websiteRatingError"></small>
+        </fieldset>
+        <fieldset class="question" data-name="registrationExperience">
+          <legend>3. Was the registration process easy?</legend>
+            <label class="choice"><input type="radio" name="registrationExperience" value="Very easy"> <span>Very easy</span></label>
+            <label class="choice"><input type="radio" name="registrationExperience" value="Easy"> <span>Easy</span></label>
+            <label class="choice"><input type="radio" name="registrationExperience" value="Somewhat difficult"> <span>Somewhat difficult</span></label>
+            <label class="choice"><input type="radio" name="registrationExperience" value="Difficult"> <span>Difficult</span></label>
+          <small class="error" id="registrationExperienceError"></small>
+        </fieldset>
+        <fieldset class="question" data-name="productAvailability">
+          <legend>4. How satisfied are you with product availability?</legend>
+          <select name="productAvailability" aria-label="Product availability satisfaction">
+            <option value="">Select an option</option>
+            <option>Very satisfied</option>
+            <option>Satisfied</option>
+            <option>Neutral</option>
+            <option>Dissatisfied</option>
+            <option>Very dissatisfied</option>
+          </select>
+          <small class="error" id="productAvailabilityError"></small>
+        </fieldset>
+        <fieldset class="question" data-name="websitePerformance">
+          <legend>5. How would you rate the website performance?</legend>
+          <div class="stars">
+              <input type="radio" id="websitePerformance5" name="websitePerformance" value="5">
+              <label for="websitePerformance5" title="5 out of 5"><span class="sr-only">5 out of 5</span>&#9733;</label>
+              <input type="radio" id="websitePerformance4" name="websitePerformance" value="4">
+              <label for="websitePerformance4" title="4 out of 5"><span class="sr-only">4 out of 5</span>&#9733;</label>
+              <input type="radio" id="websitePerformance3" name="websitePerformance" value="3">
+              <label for="websitePerformance3" title="3 out of 5"><span class="sr-only">3 out of 5</span>&#9733;</label>
+              <input type="radio" id="websitePerformance2" name="websitePerformance" value="2">
+              <label for="websitePerformance2" title="2 out of 5"><span class="sr-only">2 out of 5</span>&#9733;</label>
+              <input type="radio" id="websitePerformance1" name="websitePerformance" value="1">
+              <label for="websitePerformance1" title="1 out of 5"><span class="sr-only">1 out of 5</span>&#9733;</label>
+          </div>
+          <small class="error" id="websitePerformanceError"></small>
+        </fieldset>
+        <fieldset class="question" data-name="suggestions">
+          <legend>6. What improvements would you suggest?</legend>
+          <textarea name="suggestions" rows="4" maxlength="500" aria-label="Improvement suggestions" placeholder="Type your suggestions"></textarea>
+          <small class="hint" id="charCount">0 / 500</small>
+          <small class="error" id="suggestionsError"></small>
+        </fieldset>
+        <button type="submit" class="btn">Submit Feedback</button>
+        <p id="formMessage" class="form-message" role="status"></p>
+      </form>
+
+      <!-- Shown after feedback is saved -->
+      <section id="thankYou" class="thank-you" tabindex="-1" hidden>
+        <h2>Thank you for your feedback!</h2>
+        <p>Your feedback ID is <strong id="feedbackId"></strong></p>
+        <p id="feedbackTime"></p>
+        <button type="button" id="anotherButton" class="btn">Submit Another Response</button>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/survey.js"></script>
+</body>
+</html>

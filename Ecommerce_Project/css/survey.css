@@ -1,0 +1,26 @@
+/* Survey page */
+.survey { max-width: 720px; margin: 0 auto; padding: 28px 14px; }
+.survey h1 { color: var(--blue-dark); }
+.logout { width: auto; padding: 8px 18px; }
+.question { border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 16px; min-width: 0; }
+.question legend { font-weight: 600; padding: 0 6px; }
+.question.invalid { border-color: var(--error); }
+.choice { display: inline-flex; gap: 6px; align-items: center; margin: 4px 16px 4px 0; cursor: pointer; }
+select, textarea { width: 100%; padding: 10px; font: inherit; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+textarea { resize: vertical; }
+
+/* Thank-you panel */
+.thank-you { text-align: center; }
+.thank-you p { margin: 8px 0; overflow-wrap: anywhere; }
+.thank-you .btn { margin-top: 10px; }
+.btn.secondary { background: var(--surface); color: var(--blue); border: 1px solid var(--blue); }
+.btn.secondary:hover { color: var(--white); background: var(--accent-hover); }
+
+/* Star rating: inputs run 5 to 1 and are shown reversed (1 to 5) */
+.stars { display: inline-flex; flex-direction: row-reverse; }
+.stars input, .sr-only { position: absolute; opacity: 0; width: 1px; height: 1px; overflow: hidden; }
+.stars label { font-size: 2.2rem; padding: 0 3px; color: #c5d3e0; cursor: pointer; }
+.stars input:checked ~ label,
+.stars label:hover,
+.stars label:hover ~ label { color: #f5a623; }
+.stars input:focus-visible + label { outline: 2px solid var(--blue); }
